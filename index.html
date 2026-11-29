@@ -2,33 +2,340 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Refael Kohen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Refael Kohen – Computer Science, Tel Aviv University</title>
+    <meta name="description" content="Refael Kohen is a PhD candidate in Computer Science at Tel Aviv University, working on differential privacy and machine unlearning.">
+    <meta name="author" content="Refael Kohen">
+
     <style>
+        /* Colours. The dark values apply automatically when the visitor's
+           system is set to dark mode. */
+        :root {
+            --paper: #ffffff;
+            --ink: #1b2430;
+            --ink-soft: #4d5765;
+            --ink-faint: #66707d;
+            --rule: #dfe3e8;
+            --link: #1d4fa3;
+            --link-rule: #aebfe0;
+            --serif: "Palatino Linotype", Palatino, "Palatino LT STD", "Book Antiqua",
+                     "URW Palladio L", P052, "TeX Gyre Pagella", Georgia, serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --paper: #15181d;
+                --ink: #e6e8eb;
+                --ink-soft: #b1b8c1;
+                --ink-faint: #8f97a2;
+                --rule: #2c323a;
+                --link: #a3c0f5;
+                --link-rule: #4b6190;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         body {
-            font-family: -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
-            background-color: #ffffff;
-            color: #333;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+            line-height: 1.6;
+            font-kerning: normal;
+            text-rendering: optimizeLegibility;
         }
-        .content {
-            text-align: center;
+
+        .page {
+            max-width: calc(44.25em + 3rem);
+            margin: 0 auto;
+            padding: clamp(2.75rem, 10vh, 6.5rem) 1.5rem 3.5rem;
         }
-        h1 { font-size: 2rem; margin-bottom: 10px; }
-        .status { color: #888; margin-bottom: 20px; font-style: italic; }
-        a { color: #007aff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+
+        /* Every block is a two-column row: a label in the margin, content beside it. */
+        .row {
+            display: grid;
+            grid-template-columns: 8em minmax(0, 1fr);
+            column-gap: 2.25em;
+            align-items: baseline;
+        }
+
+        .row > .body { grid-column: 2; }
+
+        main > .row { margin-top: 2.5em; }
+
+        /* Header */
+        header.row {
+            grid-template-columns: 9.5em minmax(0, 1fr);
+            align-items: center;
+        }
+
+        header .body {
+            padding-bottom: 2.4em;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .portrait {
+            grid-column: 1;
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 2px;
+            margin-bottom: 2.4em;
+        }
+
+        h1 {
+            margin: 0 0 0.42em;
+            font-size: clamp(2.3rem, 1.5rem + 3.6vw, 3.4rem);
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: -0.012em;
+        }
+
+        .role {
+            color: var(--ink-soft);
+            text-wrap: balance;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15em 1.75em;
+            margin-top: 0.75em;
+        }
+
+        /* Section labels */
+        h2 {
+            margin: 0;
+            font-size: 1em;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--ink-faint);
+            text-align: right;
+        }
+
+        /* Running text */
+        p { margin: 0; }
+
+        .prose > p + p { margin-top: 0.85em; }
+
+        .prose p { text-wrap: pretty; }
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-decoration-color: var(--link-rule);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover { text-decoration-color: currentColor; }
+
+        a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        /* Publications */
+        section[aria-labelledby="publications"] .body {
+            max-width: none;
+            width: calc(100% + 6em);
+        }
+
+        .pubs {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pubs > li + li { margin-top: 1.55em; }
+
+        .pub-title {
+            font-size: 1.12em;
+            line-height: 1.32;
+            text-wrap: normal;
+        }
+
+        .pub-meta {
+            margin-top: 0.22em;
+            font-size: 0.92em;
+            line-height: 1.5;
+            color: var(--ink-soft);
+            text-wrap: normal;
+        }
+
+        .pub-title + .pub-meta { margin-top: 0.3em; }
+
+        .venue { font-style: italic; }
+
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.1em 1.5em;
+        }
+
+        /* Footer */
+        footer.row { margin-top: 3.5em; }
+
+        footer p {
+            font-size: 0.85em;
+            color: var(--ink-faint);
+        }
+
+        /* Narrow screens: labels move above their content. */
+        @media (max-width: 40rem) {
+            .row,
+            header.row { display: block; }
+            header .body { padding-bottom: 2em; }
+            .portrait {
+                width: 7.5rem;
+                margin-bottom: 1.1em;
+            }
+            main > .row { margin-top: 2.1em; }
+            section[aria-labelledby="publications"] .body {
+                width: auto;
+            }
+            h2 {
+                margin-bottom: 0.3em;
+                text-align: left;
+            }
+        }
+
+        @media print {
+            :root {
+                --paper: #fff;
+                --ink: #000;
+                --ink-soft: #222;
+                --ink-faint: #444;
+                --rule: #999;
+                --link: #000;
+                --link-rule: #999;
+            }
+            body { font-size: 11pt; }
+            .page { padding: 0; }
+            section[aria-labelledby="publications"] .body {
+                width: auto;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="content">
-        <h1>Refael Kohen</h1>
-        <p class="status">Under Construction</p>
-        <p><a href="mailto:refael.kohen@gmail.com">refael.kohen@gmail.com</a></p>
-    </div>
+<div class="page">
+
+    <header class="row">
+        <img src="portrait-rk.jpeg" alt="Refael Kohen" class="portrait">
+        <div class="body">
+            <h1>Refael Kohen</h1>
+            <p class="role">PhD candidate in Computer Science, Tel&nbsp;Aviv University</p>
+            <p class="role">Advised by <a href="https://uri.co.il/" target="_blank" rel="noopener noreferrer">Prof. Uri Stemmer</a></p>
+            <p class="contact">
+                <span>refael.kohen [at] gmail.com</span>
+                <a href="https://scholar.google.com/citations?user=sN-dNfoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            </p>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="row" aria-labelledby="research">
+            <h2 id="research">Research</h2>
+            <div class="body prose">
+            <div class="body prose">
+                <p>
+                My research is in the theoretical foundations of data privacy: I design formal models and algorithms, with provable statistical guarantees of privacy and accuracy, to protect the individuals whose data is used in machine learning.
+                </p>
+                <p>
+                My focus is machine unlearning, where users may ask to have their data removed after a model has been trained on it, and its relation to differential privacy.
+                </p>
+                <p>
+                My work shows that the standard goal of emulating retraining from scratch can expose the data of the remaining users to reconstruction attacks, and formalizes unlearning through private retroactive algorithms, establishing both constructions and impossibility results.
+                </p>
+            </div>
+        </section>
+
+        <section class="row" aria-labelledby="interests">
+            <h2 id="interests">Interests</h2>
+            <div class="body">
+                <p>Differential privacy, machine unlearning, data privacy.</p>
+            </div>
+        </section>
+
+        <section class="row" aria-labelledby="publications">
+            <h2 id="publications">Publications</h2>
+            <div class="body">
+                <!-- To add a paper, copy one <li>…</li> block and edit it. Newest first. -->
+                <ul class="pubs">
+
+                    <li>
+                        <p class="pub-title">Continual Differential Privacy versus Retroactivity</p>
+                        <p class="pub-meta">with Edith Cohen, Travis Dick, Haim Kaplan, Alex Kulesza, Kobbi Nissim, and Uri Stemmer</p>
+                        <p class="pub-meta">Manuscript, November 2026, under review</p>
+                        <!-- Once the arXiv identifier is assigned, add this line (with the real number):
+                        <p class="pub-meta pub-links"><a href="https://arxiv.org/abs/0000.00000" target="_blank" rel="noopener noreferrer">arXiv:0000.00000</a></p>
+                        -->
+                    </li>
+
+                    <li>
+                        <p class="pub-title">Machine Unlearning as Private Retroactive Algorithms</p>
+                        <p class="pub-meta">with Haim Kaplan, Yishay Mansour, Kobbi Nissim, and Uri Stemmer</p>
+                        <p class="pub-meta"><span class="venue">Innovations in Theoretical Computer Science</span> (ITCS), 2027, to appear</p>
+                        <p class="pub-meta pub-links"><a href="https://arxiv.org/abs/2609.05329" target="_blank" rel="noopener noreferrer">arXiv:2609.05329</a></p>
+                    </li>
+
+                    <li>
+                        <p class="pub-title">Protecting the Undeleted in Machine Unlearning</p>
+                        <p class="pub-meta">with Aloni Cohen, Kobbi Nissim, and Uri Stemmer</p>
+                        <p class="pub-meta"><span class="venue">Symposium on Foundations of Responsible Computing</span> (FORC), 2026 (Best Paper Award, honorable mention)</p>
+                        <p class="pub-meta pub-links">
+                            <a href="https://doi.org/10.4230/LIPIcs.FORC.2026.17" target="_blank" rel="noopener noreferrer">LIPIcs vol.&nbsp;368, pp.&nbsp;17:1–17:18</a>
+                            <a href="https://arxiv.org/abs/2602.16697" target="_blank" rel="noopener noreferrer">arXiv:2602.16697</a>
+                        </p>
+                        <p class="pub-meta"><span class="venue">Presented also at TPDP 2026</span></p>
+                    </li>
+
+                    <li>
+                        <p class="pub-title">Transfer Learning In Differential Privacy’s Hybrid-Model</p>
+                        <p class="pub-meta">with Or Sheffet (M.Sc. advisor)</p>
+                        <p class="pub-meta"><span class="venue">International Conference on Machine Learning</span> (ICML), 2022</p>
+                        <p class="pub-meta pub-links"><a href="https://proceedings.mlr.press/v162/kohen22a.html" target="_blank" rel="noopener noreferrer">PMLR vol.&nbsp;162, pp.&nbsp;11413–11429</a></p>
+                        <p class="pub-meta"><span class="venue">Presented also at TPDP 2022</span></p>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+        <section class="row" aria-labelledby="applied">
+            <h2 id="applied">Applied work</h2>
+            <div class="body prose">
+                <p>
+                    Prior to my privacy research, I worked in bioinformatics at the Weizmann
+                    Institute of Science, focusing on data analysis and machine learning for
+                    high-throughput sequencing data; publications from that period are listed on
+                    <a href="https://scholar.google.com/citations?user=sN-dNfoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+                </p>
+                <p>
+                    I also continue to work on data analysis in neuroscience and developed
+                    open-source tools for it, documented on
+                    <a href="https://fmri.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Read the Docs</a>.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
 </body>
 </html>
